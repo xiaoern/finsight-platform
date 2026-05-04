@@ -1,0 +1,30 @@
+# =============================================================================
+# 仅用于「RAGAS 评估」独立 conda / venv（例如 conda create -n finsight-ragas）
+# =============================================================================
+# 不要在此环境执行 pip install -r requirements.txt（避免与 RAGAS 等评估依赖的版本冲突）。
+#
+# 用法:
+#   conda activate finsight-ragas   # 或 .venv-ragas
+#   cd backend
+#   pip install -U pip
+#   pip install -r requirements-eval-env.txt
+#   python -m eval.run_ragas_eval
+# =============================================================================
+
+-r requirements-eval.txt
+
+# 运行 eval 脚本、连接 Postgres、import knowledge_service 所需（无 LangGraph / FastAPI）
+sqlalchemy==2.0.25
+asyncpg==0.29.0
+psycopg[binary]==3.2.9
+pydantic-settings>=2.10.1,<3
+python-dotenv==1.0.0
+pgvector==0.2.5
+PyMuPDF==1.23.26
+httpx>=0.27.0
+aiofiles==23.2.1
+python-multipart==0.0.9
+# 与线上一致：检索后重排。auto 顺序：Cohere（需 COHERE_API_KEY）→ Cross-Encoder → Flashrank
+flashrank>=0.2.0
+# 可选（提质）：pip install -r requirements-rerank-cross-encoder.txt
+# sentence-transformers>=3.0.0

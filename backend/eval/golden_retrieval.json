@@ -1,0 +1,80 @@
+{
+  "defaults": {
+    "top_k": 10,
+    "knowledge_base_name": "宁德时代"
+  },
+  "cases": [
+    {
+      "id": "dim1_q1_shareholder_letter_incremental",
+      "dimension": "基础事实抽取",
+      "description": "长文本关键信息提取；致股东的信中「全域增量」应用场景（Ground Truth 据 PDF 原件）",
+      "question": "在致股东的信中，宁德时代提到的「全域增量」具体体现在哪些应用场景的拓展上？",
+      "knowledge_base_name": "宁德时代",
+      "top_k": 8,
+      "expected_sections_any": ["cover_toc", "other", "notes"],
+      "must_contain_any": ["商用车", "船舶", "航空", "eVTOL", "峰飞", "零碳", "算力", "天行", "900", "云端", "矿山"],
+      "reference": "【标准答案 / Ground Truth】在致股东的信中，宁德时代的「全域增量」具体体现在以下应用场景的拓展：云端、矿山、江河湖海、戈壁沙漠、零碳园区、算力中心等更广阔的场景；从乘用车延伸至商用车、电动船舶、电动航空等领域。具体包括：新能源重卡领域「天行」电池成为主流选择；电动船舶领域：搭载宁德时代电池的船舶近900艘，纯电船舶将在不久的将来驶向远洋；低空出行（电动航空）领域：旗下峰飞航空2吨级eVTOL已完成多次复杂环境飞行验证，全球最大的5吨级eVTOL已完成首次公开飞行。【依据】年报「致股东的信」（PDF 开篇章节）。",
+      "answer_expected_keywords": ["云端", "零碳园区", "算力", "商用车", "船舶", "900", "峰飞", "eVTOL", "天行", "戈壁"]
+    },
+    {
+      "id": "dim1_q2_three_strategies_four_innovations",
+      "dimension": "基础事实抽取",
+      "description": "列表型/概括型完整召回；三大战略方向与四大创新体系（Ground Truth 据 PDF 第37-38页）",
+      "question": "宁德时代在2025年明确的「三大战略方向」和「四大创新体系」分别是什么？",
+      "knowledge_base_name": "宁德时代",
+      "top_k": 10,
+      "expected_sections_any": ["md_a", "other", "notes"],
+      "must_contain_any": ["电化学储能", "可再生能源", "动力电池", "新能源车", "电动化", "智能化", "材料体系", "系统结构", "极限制造", "商业模式"],
+      "reference": "【标准答案 / Ground Truth】三大战略方向：（1）以「电化学储能+可再生能源发电」为核心，实现对固定式化石能源的替代；（2）以「动力电池+新能源车」为核心，实现对移动式化石能源的替代；（3）以「电动化+智能化」为核心，推动市场应用的集成创新。四大创新体系：材料及材料体系创新；系统结构创新；绿色极限制造创新；商业模式创新。【依据】PDF 第37-38页「十一、公司未来发展的展望」。",
+      "answer_expected_keywords": ["电化学储能", "可再生能源", "动力电池", "新能源车", "电动化", "智能化", "材料体系", "系统结构", "极限制造", "商业模式创新"]
+    },
+    {
+      "id": "dim2_q3_revenue_net_profit_yoy",
+      "dimension": "复杂表格解析",
+      "description": "主要会计数据与财务指标（Ground Truth 据 PDF 第11页）",
+      "question": "2025年宁德时代的营业收入和归母净利润分别是多少？同比增速是多少？",
+      "knowledge_base_name": "宁德时代",
+      "top_k": 8,
+      "expected_sections_any": ["income_statement", "notes", "other", "cover_toc"],
+      "must_contain_any": ["营业收入", "净利润", "423", "722", "17.04", "42.28"],
+      "reference": "【标准答案 / Ground Truth】营业收入：423,701,834千元，同比增长17.04%。归属于上市公司股东的净利润：72,201,282千元，同比增长42.28%。【依据】PDF 第11页「五、主要会计数据和财务指标」。",
+      "answer_expected_keywords": ["营业收入", "423701834", "17.04", "72201282", "42.28", "归属于上市公司"]
+    },
+    {
+      "id": "dim2_q4_power_vs_storage_margin",
+      "dimension": "复杂表格解析",
+      "description": "营业收入及营业成本表毛利率对比（Ground Truth 据 PDF 第25页）",
+      "question": "2025年，对比宁德时代的「动力电池系统」和「储能电池系统」两大主营业务，哪个业务的毛利率更高？分别是多少？",
+      "knowledge_base_name": "宁德时代",
+      "top_k": 8,
+      "expected_sections_any": ["income_statement", "notes", "other"],
+      "must_contain_any": ["动力电池", "储能", "毛利率", "23.84", "26.71"],
+      "reference": "【标准答案 / Ground Truth】储能电池系统的毛利率更高。动力电池系统毛利率为23.84%；储能电池系统毛利率为26.71%。【依据】PDF 第25页「营业收入及营业成本整体情况」表。",
+      "answer_expected_keywords": ["储能", "动力电池", "23.84", "26.71", "毛利率", "更高"]
+    },
+    {
+      "id": "dim3_q5_frontier_products_pain_points",
+      "dimension": "跨段落综合推理",
+      "description": "前沿电池产品与痛点（Ground Truth 综合致股东的信及主营业务分析等）",
+      "question": "宁德时代在2025年推出了哪些前沿的电池产品？它们分别解决了什么痛点？",
+      "knowledge_base_name": "宁德时代",
+      "top_k": 10,
+      "expected_sections_any": ["cover_toc", "other", "notes", "income_statement"],
+      "must_contain_any": ["神行", "骁遥", "钠新", "天行", "TENER", "储能", "超混", "神行Pro"],
+      "reference": "【标准答案 / Ground Truth】「钠新」电池：优异低温表现，降低对锂资源的依赖。「骁遥」双核系列电池：突破单一化学体系性能局限，实现电池包综合性能全面提升，满足用户定制化需求。「天行」商用车电池：解决续航短、补能慢、衰减快等痛点。「天恒」（TENER Stack）大容量储能系统：实现安全寿命最优解，并大幅提升体积利用率及能量密度。二代神行超充电池：兼具800公里续航和峰值12C超充速度。神行Pro电池：针对欧洲市场低温、长途、租赁等多元化需求，提供百万公里长寿命版本和12C超充版本。超混电池：超越单一化学体系实现性能全面提升，满足乘用车细分市场的性价比需求。【依据】致股东的信及主营业务分析等相关章节。",
+      "answer_expected_keywords": ["钠新", "骁遥", "天行", "天恒", "TENER", "神行", "神行Pro", "超混", "低温", "续航", "12C"]
+    },
+    {
+      "id": "dim4_q6_risk_responses",
+      "dimension": "风险与前瞻",
+      "description": "可能面对的风险之应对（Ground Truth 据 PDF 第39-40页）",
+      "question": "针对「市场竞争加剧风险」和「新产品新技术开发风险」，宁德时代管理层分别提出了怎样的应对措施？",
+      "knowledge_base_name": "宁德时代",
+      "top_k": 8,
+      "expected_sections_any": ["other", "notes", "md_a"],
+      "must_contain_any": ["竞争", "研发", "宁家", "智能化", "算力", "商业化", "品牌"],
+      "reference": "【标准答案 / Ground Truth】针对「市场竞争加剧风险」：持续将研发创新作为发展驱动力，升级产品性能和质量、提升运营效率及降低成本；积极推进创新商业合作模式；加速品牌推广；设立服务品牌（如「宁家服务」），提供维修、保养、健康检测等一站式全方位服务。针对「新产品新技术开发风险」：依靠高强度研发投入与优秀研发团队，利用算力驱动的智能化开发平台高效筛选材料体系、快速推进电池设计并提升制造效率；凭借领先的电池工程化能力及供应链体系，快速推动新产品和新技术的商业化落地。【依据】PDF 第39-40页「4、可能面对的风险」。",
+      "answer_expected_keywords": ["竞争", "研发", "宁家", "算力", "智能化", "商业化", "品牌", "供应链"]
+    }
+  ]
+}

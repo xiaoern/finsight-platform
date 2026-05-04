@@ -1,0 +1,4 @@
+# 可选依赖：本地多语 Cross-Encoder 重排（BGE，中文财报友好）
+# KB_RERANK_BACKEND=cross_encoder 或 auto（且无 COHERE_API_KEY）时会优先于 Flashrank
+# 安装后会拉取 PyTorch，体积较大；CPU 可跑，有 CUDA 会自动用 GPU
+sentence-transformers>=3.0.0

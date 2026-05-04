@@ -1,0 +1,25 @@
+fastapi==0.109.0
+uvicorn==0.27.0
+langchain==0.2.16
+langchain-openai==0.1.25
+langgraph==0.1.19
+yfinance==0.2.36
+akshare>=1.14.0
+pandas==2.2.0
+python-dotenv==1.0.0
+httpx==0.27.0
+sqlalchemy==2.0.25
+asyncpg==0.29.0
+pydantic-settings==2.1.0
+
+# RAG 相关依赖
+rank-bm25>=0.2.2
+pgvector==0.2.5
+# 知识库检索重排：Flashrank 轻量；高质量见 COHERE_API_KEY 或 requirements-rerank-cross-encoder.txt
+flashrank>=0.2.0
+PyMuPDF==1.23.26
+langchain-community==0.2.16
+python-multipart==0.0.9
+aiofiles==23.2.1
+tiktoken>=0.7.0
+

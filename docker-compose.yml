@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  # 1. 关系型数据库：存储用户、研报元数据和 LangGraph 状态
+  db:
+    image: postgres:15-alpine
+    container_name: finsight-db
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: finsight_password
+      POSTGRES_DB: finsight_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./docker/postgres_data:/var/lib/postgresql/data
+
+  # 2. 缓存数据库：用于智能体对话的 Checkpointer（短期记忆持久化）
+  redis:
+    image: redis:7-alpine
+    container_name: finsight-redis
+    ports:
+      - "6379:6379"

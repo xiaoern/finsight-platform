@@ -1,0 +1,33 @@
+# =============================================================================
+# RAGAS 评估 — 仅列出 RAGAS 相关包；评估环境请用 requirements-eval-env.txt
+# =============================================================================
+# 评估专用环境里不要 pip install -r requirements.txt（含 checkpoint-postgres，
+# 与 RAGAS 带来的 langgraph-checkpoint 4.x 冲突）。
+#
+# 正确安装（在 backend 目录、已激活「仅评估用」的 conda/venv）:
+#   pip install -U pip
+#   pip install -r requirements-eval-env.txt
+#   python -m eval.run_ragas_eval
+#
+# 若你坚持只装本文件（不推荐），至少不要先装 requirements.txt。
+#
+# ---------------------------------------------------------------------------
+# 若已在「主 venv」误装 RAGAS，先恢复主项目依赖（仍在 backend 目录、主 venv 激活时）:
+#   pip uninstall -y ragas instructor datasets langgraph langgraph-checkpoint langgraph-prebuilt
+#   pip install -r requirements.txt
+#   pip install "langgraph-checkpoint>=1.0.11,<2.0.0"
+# 若还有残留版本冲突，再执行一次: pip check
+# =============================================================================
+# 版本尽量固定：ragas 对 langchain 等只写包名未锁版本，pip 会回溯海量旧版，
+# 易触发 resolution-too-deep。下列组合与 RAGAS 0.4.3 实测可装。
+# =============================================================================
+
+ragas==0.4.3
+datasets==4.8.4
+openai==2.30.0
+instructor==1.15.1
+langchain==1.2.15
+langchain-core==1.2.26
+langchain-community==0.4.1
+langchain-openai==1.1.12
+langchain-text-splitters==1.1.1
